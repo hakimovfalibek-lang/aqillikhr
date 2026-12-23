@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* Ranglar ma'nosi: ko'k — amal, binafsha — odam, moviy — transport, "orange" — kritik (qizil), "amber" — diqqat, "green" — joyida.
+   Bu yerda (:root) yorug' to'plam, pastda [data-theme="dark"] qorong'isi. "-dark" bilan tugagani — matn uchun, kontrasti ikkala fonda 4,5 dan yuqori.
+   Video va surat ustidagi qatlamlar data-theme="dark" ichida turadi: kadr doim qorong'i fon deb hisoblanadi. */
+@theme {
+  --font-sans: "Onest Variable", system-ui, sans-serif;
+  --font-label: "Sofia Sans Condensed", "Arial Narrow", sans-serif;
+
+  --color-surface: #f4f6fa;
+  --color-panel: #ffffff;
+  --color-raised: #ebeff6;
+  --color-line: #dce2ec;
+  --color-line-2: #b8c2d3;
+  --color-ink: #0f1a2e;
+  --color-ink-2: #3a4860;
+  --color-ink-3: #586780;
+  --color-midnight: #04070f;
+  --color-navy: #ffffff;
+  --color-navy-2: #ebeff6;
+  --color-blue: #2563eb;
+  --color-action: #2563eb;
+  --color-action-2: #1d4ed8;
+  --color-link: #1d4ed8;
+  --color-blue-soft: #e4ecfd;
+  --color-person: #7c3aed;
+  --color-vehicle: #0891b2;
+  --color-cyan: #0891b2;
+  --color-orange: #dc2626;
+  --color-orange-dark: #b42318;
+  --color-orange-soft: #fdeaea;
+  --color-danger: #dc2626;
+  --color-revenue: #059669;
+  --color-expense: #d9480f;
+  --color-green: #059669;
+  --color-green-dark: #046c4e;
+  --color-green-soft: #e0f5ec;
+  --color-amber: #c27803;
+  --color-amber-dark: #8a4b08;
+  --color-amber-soft: #fdf3dc;
+  --color-demo: #f59e0b;
+  --color-dot: #8492a8;
+  --color-skel: #e6ebf3;
+  --color-skel-2: #d8dfeb;
+
+  --radius-ctl: 6px;
+  --radius-panel: 10px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  color: var(--color-ink);
+  --color-surface: #080d19;
+  --color-panel: #101827;
+  --color-raised: #172235;
+  --color-line: #22304a;
+  --color-line-2: #3a4b69;
+  --color-ink: #f8fafc;
+  --color-ink-2: #cbd5e1;
+  --color-ink-3: #94a3b8;
+  --color-navy: #0b1220;
+  --color-navy-2: #172235;
+  --color-blue: #3b82f6;
+  --color-link: #7cb0fb;
+  --color-blue-soft: rgb(59 130 246 / 0.15);
+  --color-person: #a78bfa;
+  --color-vehicle: #22d3ee;
+  --color-cyan: #22d3ee;
+  --color-orange: #ef4444;
+  --color-orange-dark: #fb8a8a;
+  --color-orange-soft: rgb(239 68 68 / 0.14);
+  --color-revenue: #10b981;
+  --color-expense: #ea580c;
+  --color-green: #10b981;
+  --color-green-dark: #4ade9f;
+  --color-green-soft: rgb(16 185 129 / 0.14);
+  --color-amber: #f59e0b;
+  --color-amber-dark: #fbc24b;
+  --color-amber-soft: rgb(245 158 11 / 0.13);
+  --color-dot: #8d9ab5;
+  --color-skel: #182338;
+  --color-skel-2: #22304a;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  html { background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
+  body { min-height: 100dvh; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 { font-family: var(--font-label); font-weight: 700; font-size: 2rem; line-height: 1.1; }
+  h2 { font-weight: 650; font-size: 1.0625rem; line-height: 1.3; }
+  h3 { font-weight: 600; font-size: 0.9375rem; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+    dialog { margin: auto; }
+  dialog::backdrop { background: rgb(2 5 12 / 0.72); }
+}
+
+@layer components {
+  .num { font-family: var(--font-label); font-weight: 700; line-height: 1; }
+  .ctl { width: 100%; min-height: 40px; border: 1px solid var(--color-line-2); border-radius: var(--radius-ctl); background: var(--color-navy); padding: 7px 11px; color: var(--color-ink); }
+  .ctl:hover { border-color: var(--color-ink-3); }
+  .ctl::placeholder { color: var(--color-ink-3); }
+  .ctl[aria-invalid="true"] { border-color: var(--color-orange-dark); }
+  .ctl:disabled { background: var(--color-raised); color: var(--color-ink-3); }
+  select.ctl { appearance: none; padding-right: 32px; background: var(--color-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%237a889e' stroke-width='1.8'%3E%3Cpath d='m2.5 4.5 3.5 3.5 3.5-3.5'/%3E%3C/svg%3E") no-repeat right 11px center; }
+  .link { color: var(--color-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--color-link) 40%, transparent); }
+  .link:hover { text-decoration-color: currentColor; }
+  .tbl { width: 100%; border-collapse: collapse; text-align: left; }
+  .tbl th { font-weight: 500; font-size: 0.8125rem; color: var(--color-ink-3); padding: 9px 14px; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .tbl td { padding: 11px 14px; border-bottom: 1px solid var(--color-line); vertical-align: top; }
+  .tbl tbody tr:last-child td { border-bottom: 0; }
+  .tbl tbody tr[data-link]:hover { background: var(--color-raised); }
+  .tbl .r { text-align: right; white-space: nowrap; }
+  .tbl.money .r { font-variant-numeric: tabular-nums; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-bottom: 1px solid var(--color-line); }
+  .filters > * { flex: 1 1 148px; min-width: 0; }
+  .filters > [type="search"] { flex: 2 1 200px; }
+  .filters > .ranges { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 344px; }
+  .ranges > .range { flex: 1 1 168px; }
+  @media (min-width: 700px) { .filters > .ranges { max-width: 460px; } }
+  .range { display: flex; align-items: center; gap: 8px; color: var(--color-ink-3); }
+  .range input { flex: 1; min-width: 0; background: none; color: var(--color-ink); outline: none; }
+  .range:focus-within { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+  .skel { background: var(--color-skel); border-radius: 4px; animation: skel 1.4s ease-in-out infinite alternate; }
+  .toast { animation: toast 0.18s ease-out; }
+  @keyframes skel { to { background: var(--color-skel-2); } }
+  @keyframes toast { from { opacity: 0; transform: translateY(8px); } }
+  .print-only { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Telefonda jadval qatori kartochkaga aylanadi: hech bir ustun ekrandan chiqib ketmaydi */
+@media screen and (max-width: 640px) {
+  .tbl.stack, .tbl.stack tbody, .tbl.stack tfoot { display: block; }
+  .tbl.stack thead { display: none; }
+  .tbl.stack tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 13px 16px; border-bottom: 1px solid var(--color-line); }
+  .tbl.stack tbody:last-child tr:last-child { border-bottom: 0; }
+  .tbl.stack td { display: block; padding: 0; border: 0; text-align: left; white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+  .tbl.stack td:first-child, .tbl.stack td[data-l=""] { grid-column: 1 / -1; }
+  .tbl.stack td[data-l]:not([data-l=""])::before { content: attr(data-l); display: block; font: 400 0.8125rem/1.35 var(--font-sans); color: var(--color-ink-3); }
+  .tbl.stack td:first-child::before { display: none !important; }
+  .tbl.stack td > div { justify-content: flex-start !important; flex-wrap: wrap; }
+  .tbl.stack td svg.mx-auto { margin-inline: 0; }
+}
+
+@media print {
+  /* Qog'oz oq: chop etishda ranglar yorug' to'plamga almashadi */
+  :root, [data-theme] { --color-surface: #fff; --color-panel: #fff; --color-raised: #f1f4f9; --color-navy: #fff; --color-line: #ccd5e6; --color-line-2: #b9c3d6; --color-ink: #101b35; --color-ink-2: #33415c; --color-ink-3: #55627d; --color-link: #0f4fbd;
+    --color-orange-dark: #b3261e; --color-green-dark: #04704f; --color-amber-dark: #855200; color-scheme: light; }
+  html, body { background: #fff; font-size: 11px; }
+  .no-print { display: none !important; }
+  .print-only { display: block; }
+  main { padding: 0 !important; }
+  .tbl th, .tbl td { padding: 4px 6px; }
+  @page { size: A4 landscape; margin: 12mm; }
+}

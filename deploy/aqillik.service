@@ -1,0 +1,20 @@
+[Unit]
+Description=Aqillik HR (sayt va API)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=aqillik
+WorkingDirectory=/opt/aqillik-hr/backend
+ExecStartPre=/opt/aqillik-hr/backend/.venv/bin/alembic upgrade head
+ExecStart=/opt/aqillik-hr/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/aqillik
+
+[Install]
+WantedBy=multi-user.target

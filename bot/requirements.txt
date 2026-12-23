@@ -1,0 +1,6 @@
+aiogram>=3,<4
+python-dotenv
+requests
+opencv-python
+numpy
+onnxruntime

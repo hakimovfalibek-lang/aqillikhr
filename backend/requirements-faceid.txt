@@ -1,0 +1,6 @@
+# Ixtiyoriy: haqiqiy Face ID + passiv anti-spoofing provayderi.
+# O'rnatilgach: python -m app.cli faceid-models  (liveness modelini yuklab oladi)
+numpy>=1.26
+onnxruntime>=1.18
+dlib-bin>=19.24.6
+face-recognition-models==0.3.0

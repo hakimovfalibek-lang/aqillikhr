@@ -1,0 +1,632 @@
+{
+ "DELETE /api/v1/cameras/{cid}": {},
+ "DELETE /api/v1/face/consent/{eid}": {},
+ "DELETE /api/v1/integrations/keys/{kid}": {},
+ "DELETE /api/v1/payroll/periods/{pid}": {},
+ "DELETE /api/v1/payroll/periods/{pid}/adjustments/{aid}": {},
+ "GET /api/health": {},
+ "GET /api/v1/attendance": {
+  "query": [
+   "date_from",
+   "date_to",
+   "employee_id",
+   "late",
+   "page",
+   "verification",
+   "warehouse_id"
+  ]
+ },
+ "GET /api/v1/attendance/board": {},
+ "GET /api/v1/attendance/export.xlsx": {
+  "query": [
+   "date_from",
+   "date_to"
+  ]
+ },
+ "GET /api/v1/attendance/{aid}/corrections": {},
+ "GET /api/v1/audit-logs": {
+  "query": [
+   "action",
+   "entity_id",
+   "page",
+   "q"
+  ]
+ },
+ "GET /api/v1/auth/me": {},
+ "GET /api/v1/bot/events/{eid}/image": {},
+ "GET /api/v1/bot/report": {
+  "query": [
+   "chat_id",
+   "kind"
+  ],
+  "query_required": [
+   "chat_id"
+  ]
+ },
+ "GET /api/v1/cameras": {},
+ "GET /api/v1/cameras/{cid}/snapshot": {},
+ "GET /api/v1/dashboard": {},
+ "GET /api/v1/documents": {
+  "query": [
+   "date_from",
+   "date_to",
+   "doc_type",
+   "page",
+   "q",
+   "status",
+   "warehouse_id"
+  ]
+ },
+ "GET /api/v1/documents/imports": {},
+ "GET /api/v1/documents/{did}": {},
+ "GET /api/v1/employees": {
+  "query": [
+   "q",
+   "status",
+   "warehouse_id"
+  ]
+ },
+ "GET /api/v1/employees/{eid}": {},
+ "GET /api/v1/events": {
+  "query": [
+   "camera_id",
+   "date_from",
+   "date_to",
+   "mine",
+   "page",
+   "q",
+   "recon",
+   "scope",
+   "severity",
+   "status",
+   "warehouse_id"
+  ]
+ },
+ "GET /api/v1/events/{eid}": {},
+ "GET /api/v1/events/{eid}/evidence/{vid}": {},
+ "GET /api/v1/face/attempts": {},
+ "GET /api/v1/face/status": {},
+ "GET /api/v1/integrations": {},
+ "GET /api/v1/integrations/telegram/notifications": {},
+ "GET /api/v1/organization": {},
+ "GET /api/v1/payroll/periods": {},
+ "GET /api/v1/payroll/periods/{pid}": {},
+ "GET /api/v1/payroll/periods/{pid}/export.{ext}": {},
+ "GET /api/v1/shifts": {},
+ "GET /api/v1/users": {},
+ "GET /api/v1/users/assignable": {},
+ "GET /api/v1/warehouses": {},
+ "PATCH /api/v1/integrations/telegram/recipients/{rid}": {
+  "body": [
+   "is_blocked",
+   "min_severity"
+  ]
+ },
+ "PATCH /api/v1/users/{uid}": {
+  "body": [
+   "is_active",
+   "role"
+  ]
+ },
+ "POST /api/v1/attendance": {
+  "body": [
+   "check_in_at",
+   "check_out_at",
+   "employee_id",
+   "reason"
+  ],
+  "body_required": [
+   "check_in_at",
+   "employee_id",
+   "reason"
+  ]
+ },
+ "POST /api/v1/attendance/clock": {
+  "body": [
+   "action",
+   "employee_id",
+   "note"
+  ],
+  "body_required": [
+   "action",
+   "employee_id"
+  ]
+ },
+ "POST /api/v1/attendance/{aid}/verify": {
+  "body": [
+   "reason",
+   "verification"
+  ],
+  "body_required": [
+   "verification"
+  ]
+ },
+ "POST /api/v1/auth/login": {
+  "body": [
+   "email",
+   "password"
+  ],
+  "body_required": [
+   "email",
+   "password"
+  ]
+ },
+ "POST /api/v1/auth/logout": {},
+ "POST /api/v1/auth/password": {
+  "body": [
+   "current_password",
+   "new_password"
+  ],
+  "body_required": [
+   "current_password",
+   "new_password"
+  ]
+ },
+ "POST /api/v1/auth/switch-org": {
+  "body": [
+   "org_id"
+  ],
+  "body_required": [
+   "org_id"
+  ]
+ },
+ "POST /api/v1/bot/action": {
+  "body": [
+   "action",
+   "chat_id",
+   "event_id"
+  ],
+  "body_required": [
+   "action",
+   "chat_id",
+   "event_id"
+  ]
+ },
+ "POST /api/v1/bot/heartbeat": {
+  "body": [
+   "error",
+   "telegram_ok",
+   "username",
+   "version"
+  ],
+  "body_required": [
+   "telegram_ok"
+  ]
+ },
+ "POST /api/v1/bot/legacy-chats": {
+  "body": [
+   "chat_ids",
+   "resubscribe"
+  ],
+  "body_required": [
+   "chat_ids"
+  ]
+ },
+ "POST /api/v1/bot/link": {
+  "body": [
+   "chat_id",
+   "code",
+   "name"
+  ],
+  "body_required": [
+   "chat_id",
+   "code"
+  ]
+ },
+ "POST /api/v1/bot/notifications/lease": {
+  "body": [
+   "limit"
+  ]
+ },
+ "POST /api/v1/bot/notifications/{nid}/result": {
+  "body": [
+   "error",
+   "message_id",
+   "ok",
+   "permanent",
+   "retry_after"
+  ],
+  "body_required": [
+   "ok"
+  ]
+ },
+ "POST /api/v1/bot/unsubscribe": {
+  "body": [
+   "chat_id"
+  ],
+  "body_required": [
+   "chat_id"
+  ]
+ },
+ "POST /api/v1/cameras": {
+  "body": [
+   "code",
+   "is_active",
+   "name",
+   "warehouse_id",
+   "zone",
+   "zone_type"
+  ],
+  "body_required": [
+   "code",
+   "name"
+  ]
+ },
+ "POST /api/v1/demo/event": {
+  "body": [
+   "scenario"
+  ],
+  "body_required": [
+   "scenario"
+  ]
+ },
+ "POST /api/v1/demo/face": {
+  "body": [
+   "employee_id",
+   "scenario"
+  ],
+  "body_required": [
+   "employee_id",
+   "scenario"
+  ]
+ },
+ "POST /api/v1/documents": {
+  "body": [
+   "counterparty",
+   "doc_date",
+   "doc_type",
+   "employee_id",
+   "lines",
+   "number",
+   "status",
+   "warehouse_id"
+  ],
+  "body_required": [
+   "doc_date",
+   "doc_type",
+   "lines",
+   "number",
+   "warehouse_id"
+  ]
+ },
+ "POST /api/v1/documents/import": {
+  "body": [
+   "default_status",
+   "dry_run",
+   "file"
+  ],
+  "body_required": [
+   "file"
+  ]
+ },
+ "POST /api/v1/documents/{did}/status": {
+  "body": [
+   "status"
+  ],
+  "body_required": [
+   "status"
+  ]
+ },
+ "POST /api/v1/employees": {
+  "body": [
+   "code",
+   "department",
+   "full_name",
+   "hired_on",
+   "hourly_rate",
+   "phone",
+   "position",
+   "shift_id",
+   "status",
+   "warehouse_id"
+  ],
+  "body_required": [
+   "code",
+   "full_name"
+  ]
+ },
+ "POST /api/v1/employees/{eid}/rates": {
+  "body": [
+   "effective_from",
+   "hourly_rate"
+  ],
+  "body_required": [
+   "effective_from",
+   "hourly_rate"
+  ]
+ },
+ "POST /api/v1/events/{eid}/assign": {
+  "body": [
+   "user_id"
+  ],
+  "body_required": [
+   "user_id"
+  ]
+ },
+ "POST /api/v1/events/{eid}/document": {
+  "body": [
+   "document_id",
+   "note"
+  ],
+  "body_required": [
+   "document_id"
+  ]
+ },
+ "POST /api/v1/events/{eid}/notes": {
+  "body": [
+   "note"
+  ],
+  "body_required": [
+   "note"
+  ]
+ },
+ "POST /api/v1/events/{eid}/recheck": {},
+ "POST /api/v1/events/{eid}/status": {
+  "body": [
+   "confirmed_kind",
+   "note",
+   "status",
+   "version"
+  ],
+  "body_required": [
+   "status",
+   "version"
+  ]
+ },
+ "POST /api/v1/face/check": {
+  "body": [
+   "frames"
+  ],
+  "body_required": [
+   "frames"
+  ]
+ },
+ "POST /api/v1/face/consent/{eid}": {
+  "body": [
+   "document_ref"
+  ],
+  "body_required": [
+   "document_ref"
+  ]
+ },
+ "POST /api/v1/face/enroll/{eid}": {
+  "body": [
+   "frames"
+  ],
+  "body_required": [
+   "frames"
+  ]
+ },
+ "POST /api/v1/ingest/events": {
+  "body": [
+   "ishonch",
+   "kamera",
+   "mahsulot_kodi",
+   "matn",
+   "miqdor",
+   "model",
+   "rasm",
+   "turi",
+   "vaqt",
+   "video",
+   "xodim_kodi",
+   "yonalish",
+   "yuborilgan"
+  ],
+  "body_required": [
+   "kamera",
+   "matn"
+  ]
+ },
+ "POST /api/v1/ingest/events/{event_id}/video": {
+  "body": [
+   "video"
+  ],
+  "body_required": [
+   "video"
+  ]
+ },
+ "POST /api/v1/ingest/heartbeat": {
+  "body": [
+   "fps",
+   "ishlayapti",
+   "kadr",
+   "kamera",
+   "xato"
+  ],
+  "body_required": [
+   "ishlayapti",
+   "kamera"
+  ]
+ },
+ "POST /api/v1/integrations/keys": {
+  "body": [
+   "name",
+   "scope"
+  ],
+  "body_required": [
+   "name",
+   "scope"
+  ]
+ },
+ "POST /api/v1/integrations/onec/check": {},
+ "POST /api/v1/integrations/onec/sync": {},
+ "POST /api/v1/integrations/telegram/link-code": {},
+ "POST /api/v1/integrations/telegram/notifications/{nid}/retry": {},
+ "POST /api/v1/integrations/telegram/test": {},
+ "POST /api/v1/payroll/periods": {
+  "body": [
+   "end_date",
+   "name",
+   "overtime_multiplier",
+   "start_date"
+  ],
+  "body_required": [
+   "end_date",
+   "name",
+   "start_date"
+  ]
+ },
+ "POST /api/v1/payroll/periods/{pid}/adjustments": {
+  "body": [
+   "amount",
+   "employee_id",
+   "kind",
+   "reason"
+  ],
+  "body_required": [
+   "amount",
+   "employee_id",
+   "kind",
+   "reason"
+  ]
+ },
+ "POST /api/v1/payroll/periods/{pid}/finalize": {
+  "body": [
+   "acknowledge_warnings"
+  ]
+ },
+ "POST /api/v1/payroll/periods/{pid}/recalculate": {},
+ "POST /api/v1/shifts": {
+  "body": [
+   "break_minutes",
+   "end_time",
+   "grace_minutes",
+   "is_active",
+   "name",
+   "start_time",
+   "work_days"
+  ],
+  "body_required": [
+   "break_minutes",
+   "end_time",
+   "grace_minutes",
+   "name",
+   "start_time",
+   "work_days"
+  ]
+ },
+ "POST /api/v1/users": {
+  "body": [
+   "email",
+   "full_name",
+   "role"
+  ],
+  "body_required": [
+   "email",
+   "full_name",
+   "role"
+  ]
+ },
+ "POST /api/v1/users/{uid}/reset-password": {},
+ "POST /api/v1/warehouses": {
+  "body": [
+   "address",
+   "code",
+   "is_active",
+   "name",
+   "work_days",
+   "work_end",
+   "work_start"
+  ],
+  "body_required": [
+   "code",
+   "name",
+   "work_days",
+   "work_end",
+   "work_start"
+  ]
+ },
+ "PUT /api/v1/attendance/{aid}": {
+  "body": [
+   "check_in_at",
+   "check_out_at",
+   "reason"
+  ],
+  "body_required": [
+   "check_in_at",
+   "reason"
+  ]
+ },
+ "PUT /api/v1/cameras/{cid}": {
+  "body": [
+   "code",
+   "is_active",
+   "name",
+   "warehouse_id",
+   "zone",
+   "zone_type"
+  ],
+  "body_required": [
+   "code",
+   "name"
+  ]
+ },
+ "PUT /api/v1/employees/{eid}": {
+  "body": [
+   "code",
+   "department",
+   "full_name",
+   "hired_on",
+   "phone",
+   "position",
+   "shift_id",
+   "status",
+   "warehouse_id"
+  ],
+  "body_required": [
+   "code",
+   "full_name"
+  ]
+ },
+ "PUT /api/v1/organization": {
+  "body": [
+   "address",
+   "name",
+   "phone",
+   "settings",
+   "tax_id"
+  ],
+  "body_required": [
+   "name",
+   "settings"
+  ]
+ },
+ "PUT /api/v1/shifts/{sid}": {
+  "body": [
+   "break_minutes",
+   "end_time",
+   "grace_minutes",
+   "is_active",
+   "name",
+   "start_time",
+   "work_days"
+  ],
+  "body_required": [
+   "break_minutes",
+   "end_time",
+   "grace_minutes",
+   "name",
+   "start_time",
+   "work_days"
+  ]
+ },
+ "PUT /api/v1/warehouses/{wid}": {
+  "body": [
+   "address",
+   "code",
+   "is_active",
+   "name",
+   "work_days",
+   "work_end",
+   "work_start"
+  ],
+  "body_required": [
+   "code",
+   "name",
+   "work_days",
+   "work_end",
+   "work_start"
+  ]
+ }
+}

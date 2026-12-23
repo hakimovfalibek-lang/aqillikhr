@@ -1,0 +1,3 @@
+# Ixtiyoriy: AI izoh yozuvchi (Claude API). Bo'lmasa hisobot matni server qoidalari bilan tuziladi.
+# .env: AI_PROVIDER=anthropic, AI_API_KEY=...; keyin saytda AI hisobotlar > Sozlamalar bo'limida rozilik beriladi.
+anthropic>=2.0,<3

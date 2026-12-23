@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8
+pytest-cov>=5
+# Hisobot testlari: PDF matnini o‘qish va AI adapterini soxta server bilan sinash
+pypdf>=5
+-r requirements-ai.txt

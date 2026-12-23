@@ -1,0 +1,15 @@
+[Unit]
+Description=Aqillik Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aqillik
+WorkingDirectory=/opt/aqillik-bot
+ExecStart=/opt/aqillik-bot/.venv/bin/python bot.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

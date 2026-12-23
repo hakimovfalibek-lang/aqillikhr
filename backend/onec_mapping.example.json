@@ -1,0 +1,17 @@
+{
+  "_izoh": "NAMUNA. Nomlar 1C konfiguratsiyasiga bog'liq — o'z bazangizdagi OData ro'yxati bilan solishtirib to'g'rilang. Tekshirilgan mapping EMAS.",
+  "documents": [
+    {
+      "entity": "Document_РеализацияТоваровУслуг", "doc_type": "outgoing",
+      "warehouse": "Склад_Key", "warehouse_catalog": "Catalog_Склады",
+      "lines": "Товары", "line_product": "Номенклатура_Key", "line_quantity": "Количество",
+      "product_catalog": "Catalog_Номенклатура"
+    },
+    {
+      "entity": "Document_ПоступлениеТоваровУслуг", "doc_type": "incoming",
+      "warehouse": "Склад_Key", "warehouse_catalog": "Catalog_Склады",
+      "lines": "Товары", "line_product": "Номенклатура_Key", "line_quantity": "Количество",
+      "product_catalog": "Catalog_Номенклатура"
+    }
+  ]
+}
