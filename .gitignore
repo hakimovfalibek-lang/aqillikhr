@@ -16,3 +16,6 @@ bot/*.db
 bot/*.db-*
 bot/*.pt
 *.dump
+
+# TypeScript build cache
+*.tsbuildinfo
